@@ -21,8 +21,10 @@ public class Main {
 
             System.out.println("1. Input Data Siswa");
             System.out.println("2. Lihat Data Siswa");
-            System.out.println("3. Pinjam Buku");
-            System.out.println("4. Laporan");
+            System.out.println("3. Edit Data Siswa");
+            System.out.println("4. Hapus Data Siswa");
+            System.out.println("5. Pinjam Buku");
+            System.out.println("6. Laporan");
             System.out.println("0. Keluar");
 
             garis();
@@ -32,8 +34,10 @@ public class Main {
             switch (pilih) {
                 case 1: inputSiswa(); break;
                 case 2: lihatSiswa(); break;
-                case 3: pinjam(); break;
-                case 4: laporan(); break;
+                case 3: editSiswa(); break;
+                case 4: hapusSiswa(); break;
+                case 5: pinjam(); break;
+                case 6: laporan(); break;
                 case 0: System.out.println("Terima kasih!"); break;
                 default: System.out.println("Menu tidak valid!");
             }
@@ -79,8 +83,62 @@ public class Main {
 
         for (String d : data) {
             String[] p = d.split(",");
+
+            if (p.length < 3) continue; 
+
             System.out.printf("%-10s %-15s %-15s\n", p[0], p[1], p[2]);
         }
+    }
+
+    static void editSiswa() {
+        judul("EDIT DATA SISWA");
+
+        List<String> data = FileHelper.baca("siswa.txt");
+
+        if (data.isEmpty()) {
+            System.out.println("Data kosong!");
+            return;
+        }
+
+        for (int i = 0; i < data.size(); i++) {
+            System.out.println(i + ". " + data.get(i));
+        }
+
+        System.out.print("Pilih index: ");
+        int index = Integer.parseInt(in.nextLine());
+
+        System.out.print("Nama baru   : ");
+        String nama = in.nextLine();
+
+        System.out.print("Alamat baru : ");
+        String alamat = in.nextLine();
+
+        String[] p = data.get(index).split(",");
+        if (p.length < 3) return;
+
+        String dataBaru = p[0] + "," + nama + "," + alamat;
+
+        FileHelper.update("siswa.txt", index, dataBaru);
+    }
+    
+    static void hapusSiswa() {
+        judul("HAPUS DATA SISWA");
+
+        List<String> data = FileHelper.baca("siswa.txt");
+
+        if (data.isEmpty()) {
+            System.out.println("Data kosong!");
+            return;
+        }
+
+        for (int i = 0; i < data.size(); i++) {
+            System.out.println(i + ". " + data.get(i));
+        }
+
+        System.out.print("Pilih index: ");
+        int index = Integer.parseInt(in.nextLine());
+
+        FileHelper.hapus("siswa.txt", index);
     }
 
     static void pinjam() {
@@ -108,6 +166,9 @@ public class Main {
 
         for (String d : data) {
             String[] p = d.split(",");
+            
+            if (p.length < 5) continue;
+
             if (p[4].equals("0")) {
                 System.out.println("NIS: " + p[1] +
                                    " | Buku: " + p[2] +

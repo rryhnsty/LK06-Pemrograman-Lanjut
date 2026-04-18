@@ -13,8 +13,17 @@ public class Login {
 
         List<String> data = FileHelper.baca("pegawai.txt");
 
+         if (data.isEmpty()) {
+            System.out.println("Data pegawai kosong!");
+            return false;
+        }
+        
         for (String d : data) {
             String[] p = d.split(",");
+
+            if (p.length < 2) 
+                continue;
+
             if (p[0].equals(nip) && p[1].equals(nama)) {
                 return true;
             }

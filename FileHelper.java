@@ -29,4 +29,68 @@ public class FileHelper {
         }
         return list;
     }
+
+    public static void update(String file, int index, String dataBaru) {
+        try {
+            List<String> list = baca(file);
+
+            if (index < 0 || index >= list.size()) {
+                System.out.println("Index tidak ditemukan!");
+                return;
+            }
+
+            list.set(index, dataBaru); 
+
+            BufferedWriter bw = new BufferedWriter(new FileWriter(file));
+            for (String s : list) {
+                bw.write(s);
+                bw.newLine();
+            }
+            bw.close();
+
+            System.out.println("Data berhasil diupdate!");
+
+        } catch (IOException e) {
+            System.out.println("Error update file: " + e.getMessage());
+        }
+    }
+
+    public static void hapus(String file, int index) {
+        try {
+            List<String> list = baca(file);
+
+            if (index < 0 || index >= list.size()) {
+                System.out.println("Index tidak ditemukan!");
+                return;
+            }
+
+            list.remove(index);
+
+            BufferedWriter bw = new BufferedWriter(new FileWriter(file));
+            for (String s : list) {
+                bw.write(s);
+                bw.newLine();
+            }
+            bw.close();
+
+            System.out.println("Data berhasil dihapus!");
+
+        } catch (IOException e) {
+            System.out.println("Error hapus file: " + e.getMessage());
+        }
+    }
+
+    public static int hitung(String file, String keyword, int posisi) {
+        int count = 0;
+        List<String> data = baca(file);
+
+        for (String d : data) {
+            String[] p = d.split(",");
+
+            if (p[posisi].equals(keyword)) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
