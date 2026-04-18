@@ -1,0 +1,2 @@
+B01;Matematika;Pelajaran
+B02;Naruto;Komik
